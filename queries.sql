@@ -13,7 +13,9 @@ SELECT * FROM transactions ORDER BY amount DESC LIMIT 5;
 SELECT * FROM transactions ORDER BY id DESC LIMIT 10;
 SELECT SUM(amount) AS total_revenus FROM transactions WHERE TYPE = 'income';
 SELECT SUM(amount) AS total_depenses FROM transactions WHERE TYPE = 'expense';
---case total_reveuns - total_depenses
+SELECT 
+    (SELECT SUM(amount) AS total_revenus FROM transactions WHERE TYPE = 'income') -
+    (SELECT SUM(amount) AS total_depenses FROM transactions WHERE TYPE = 'expense') AS solde_actuel;
 SELECT SUM(amount) AS total_transac FROM transactions;
 SELECT ROUND(AVG(amount), 2) AS moyen_depenses FROM transactions WHERE TYPE = 'expense';
 SELECT MAX(amount) AS max_depenses FROM transactions WHERE TYPE = 'expense';

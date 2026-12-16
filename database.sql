@@ -20,3 +20,6 @@ CREATE TABLE IF NOT EXISTS transactions (
 );
 DESCRIBE transactions;
 
+ALTER TABLE transactions ADD CONSTRAINT amount_check check(amount>0);
+SHOW create TABLE transactions;
+
